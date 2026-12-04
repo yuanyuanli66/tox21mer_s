@@ -1,8 +1,21 @@
+# Python
 __pycache__/
 *.py[cod]
-.DS_Store
-*~
-run_output/
-Data/combined.txt
-*.tar.gz
+*$py.class
+*.egg-info/
+.venv/
+venv/
 .env
+
+# Run outputs / logs
+Results/
+**/mp_tmp/
+*.log
+.DS_Store
+
+# Large training table — publish via GitHub Release / Zenodo (see Data/README.md)
+Data/combined.txt
+
+# Optional local HF / scratch overrides
+hf_cache/
+scratch/

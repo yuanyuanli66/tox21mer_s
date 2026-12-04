@@ -1,62 +1,60 @@
 # Tox21mer-S
 
-> **Work in progress.** Code for a manuscript in preparation. Items marked `TODO` are not yet filled in.
+Protocol-conditioned **student** for Tox21 multi-assay activity: ChemBERTa + ToxPrint with FiLM fusion, Phase‑1 distillation from an assay teacher (CLS or offline bi), and Monte Carlo branch heads (mechanism / non-mechanism).
 
-TODO: one-paragraph summary of the question, the method and what this repository reproduces.
+Teacher (assay backbone / CLS + DR exports):  
+**[yuanyuanli66/tox21-assay-backbone](https://github.com/yuanyuanli66/tox21-assay-backbone)**
 
-## Relation to the teacher backbone
-
-This project is kept separate from the teacher model, which lives in
-[tox21-assay-backbone](https://github.com/yuanyuanli66/tox21-assay-backbone)
-(Transformer backbone for Tox21 dose-response curves).
-
-TODO: describe how this code uses the teacher (which files, which version or commit, how they are merged).
-
-## Package layout
+## Layout
 
 ```
-.
-├── README.md, LICENSE, NOTICE, requirements.txt
-├── Code/        # source code
-├── Data/        # input tables, or instructions for getting them
-└── artifacts/   # weights, preprocessing files, outputs
+Code/              # Python package (run from here)
+Data/              # tables & fingerprints (see Data/README.md)
+Example_script/    # example MC + LOPAC launch
+Results/           # created at runtime (gitignored)
 ```
 
-## Installation
+## Install
 
-TODO: Python and PyTorch versions used for the paper.
-
+```bash
+cd Code
+pip install -r ../requirements.txt
+# + CUDA torch matching your system
 ```
-pip install -r requirements.txt
+
+## Minimal train + LOPAC eval
+
+1. Place `Data/combined.txt` (Release asset; see `Data/README.md`).
+2. Point `BACKBONE` at a local assay-backbone extract.
+3. Cache ChemBERTa offline (`HF_HOME` / `HF_HUB_OFFLINE=1`).
+4. Run:
+
+```bash
+cd Example_script
+BACKBONE=/path/to/assay_backbone ./run.sh
 ```
 
-## Data
+Default settings match the manuscript FiLM student: `--phase1-dr-teacher cls`, `--phase2-student-mode both`, IR = 0.8, MC = 300, ChemBERTa frozen / trunk trainable in Phase 2.
 
-TODO: source, columns, preparation steps and checksums.
+For an offline **bi** teacher, train/cache with `distill_stadalone.py` (teacher repo or sibling tools) and add:
 
-## Quick start
+```bash
+--phase1-dr-teacher bi \
+--bi-teacher-cache /path/to/bi_teacher_embedding_cache.pkl
+```
 
-TODO: shortest command that runs with the provided files.
+## Env overrides
 
-## Reproducing the paper
+| Variable | Default |
+|----------|---------|
+| `TOX21MER_S_DATA` | `../Data` |
+| `TOX21MER_S_RESULTS` | `../Results` |
+| `HF_HOME` / `HUGGINGFACE_HUB_CACHE` | local ChemBERTa cache |
 
-| Result | Command | Output |
-|---|---|---|
-| TODO | TODO | TODO |
+## Ablation utilities (off by default)
 
-## Reproducibility checklist
-
-- [ ] Reference commands
-- [ ] Data and weight checksums
-- [ ] Software versions and random seeds
-- [ ] Teacher repository commit recorded
-
-## License
-
-TODO: see `LICENSE`.
+`destroy_chemberta.py` and `shuffle_dr_tokens.py` support negative-control flags (`USE_RANDOM_CHEMBERTA`, `USE_SHUFFLE_DR_PROTOCOL`). They are **not** used in the manuscript protocol but are required as import stubs for the current runtime.
 
 ## Citation
 
-TODO: authors, title, venue.
-
-Tox21 program: <https://tripod.nih.gov/tox21/>
+Please cite this repository and the assay-backbone teacher repository when using Tox21mer-S.

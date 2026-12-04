@@ -1,1 +1,16 @@
-# TODO: pin the packages used by the code
+# Core (install CUDA build of torch appropriate for your cluster)
+torch>=2.0
+transformers>=4.36
+numpy>=1.23
+pandas>=1.5
+scikit-learn>=1.2
+tqdm>=4.65
+openpyxl>=3.1
+
+# Chemistry / ToxPrint
+rdkit-pypi>=2022.9.5
+pyCSRML>=1.0
+
+# Optional (embedding plots only)
+matplotlib>=3.7
+# umap-learn  # optional; t-SNE fallback exists if missing
