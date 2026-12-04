@@ -8,7 +8,7 @@ tqdm>=4.65
 openpyxl>=3.1
 
 # Chemistry / ToxPrint
-rdkit-pypi>=2022.9.5
+rdkit>=2022.9.5
 pyCSRML>=1.0
 
 # Optional (embedding plots only)

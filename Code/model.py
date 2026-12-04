@@ -73,8 +73,8 @@ class Config:
     """Central configuration for all hyperparameters and paths."""
     
     # Paths
-    DATA_PATH = Path("/ddn/gs1/home/li3/AI/Tox21/Model/combined.txt")
-    RESULT_DIR = Path("/ddn/gs1/home/li3/AI/Tox21/Model/Model_Result")
+    DATA_PATH = Path(__file__).resolve().parents[1] / "Data" / "combined.txt"
+    RESULT_DIR = Path(__file__).resolve().parents[1] / "Results"
     MODEL_OUTPUT_DIR = RESULT_DIR / "assay_backbone"
     PKL_PATH = MODEL_OUTPUT_DIR / "PKLs" / "splits.pk"
     # Optional: path to chemical table (Tox21_id, SMILES) if SMILES not in DATA_PATH

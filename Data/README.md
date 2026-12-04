@@ -2,15 +2,15 @@
 
 | File | Role | In git? |
 |------|------|---------|
-| `tox21_toxprint.npz` | Tox21 / train ToxPrint (729-d) | yes (small) |
-| `LOPAC_smiles_toxprint.npz` | External LOPAC ToxPrint cache | yes (small) |
+| `tox21_toxprint.npz` | Tox21 / train ToxPrint (729-d) | **not yet** |
+| `LOPAC_smiles_toxprint.npz` | External LOPAC ToxPrint cache | **not yet** |
 | `tox21_lopac_2016_smiles_external.csv` | LOPAC SMILES for external scoring | yes |
 | `lopac_predictions_*_branch_thresholded.xlsx` | LOPAC ground truth labels | yes |
-| `combined.txt` | Tox21 replicate-level QC table (~1.3 GB) | **no** — Release asset |
+| `combined.txt` | Tox21 replicate-level QC table (~1.3 GB) | **no** |
 
 ## `combined.txt`
 
-Download from the project Release (or your institutional copy) and place here as `Data/combined.txt`.  
+No release has been published for this repo yet. Place your copy here as `Data/combined.txt`.  
 Training will fail without it (`ProtocolConfig.COMBINED_DATA_PATH`).
 
 Override the data root with:
