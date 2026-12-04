@@ -11,7 +11,7 @@ Teacher (assay backbone / CLS + DR exports):
 
 ```
 Code/              # Python source (run from here)
-Data/              # LOPAC tables (see Data/README.md)
+Data/              # LOPAC tables and ToxPrint caches (see Data/README.md)
 Example_script/    # example MC + LOPAC launch
 Results/           # created at runtime (gitignored)
 ```
@@ -31,7 +31,6 @@ Results/           # created at runtime (gitignored)
 | Item | Where it goes | How to get it |
 |---|---|---|
 | `combined.txt` | `Data/` | Teacher repo ships `Data/combined.txt.gz` (Git LFS); confirm it is the same table used here |
-| ToxPrint caches (`tox21_toxprint.npz`, `LOPAC_smiles_toxprint.npz`) | `Data/` | Not yet in this repo |
 | `assay_cls_agg_full.pkl` and `PKLs/splits.pk` | assay-backbone directory | Generate with the teacher's training command (below) |
 | ChemBERTa `DeepChem/ChemBERTa-77M-MLM` | Hugging Face cache | See `Data/README.md` |
 
